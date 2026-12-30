@@ -1,0 +1,66 @@
+{
+ "args": {
+  "what": "bench",
+  "model": "both",
+  "size": "tiny",
+  "batch": 32,
+  "chips": 4,
+  "n_in": 128,
+  "n_out": 384,
+  "no_trace": false,
+  "wdtype": "bfp8",
+  "fidelity": "hifi2",
+  "no_rope": false,
+  "vocab": 4096
+ },
+ "rows": [
+  {
+   "model": "photon",
+   "mode": "read every 16 tokens",
+   "chips": 4,
+   "streams": 128,
+   "wdtype": "bfp8",
+   "fidelity": "hifi2",
+   "tok_s": 140180.3,
+   "per_stream": 1095.2,
+   "ms_per_16": 14.61,
+   "n_out": 384
+  },
+  {
+   "model": "photon",
+   "mode": "read at the end",
+   "chips": 4,
+   "streams": 128,
+   "wdtype": "bfp8",
+   "fidelity": "hifi2",
+   "tok_s": 158776.0,
+   "per_stream": 1240.4,
+   "ms_per_16": 12.899,
+   "n_out": 384
+  },
+  {
+   "model": "vanilla",
+   "mode": "read every token",
+   "chips": 4,
+   "streams": 128,
+   "wdtype": "bfp8",
+   "fidelity": "hifi2",
+   "tok_s": 27540.4,
+   "per_stream": 215.2,
+   "ms_per_token": 4.648,
+   "n_out": 384
+  },
+  {
+   "model": "vanilla",
+   "mode": "read at the end",
+   "chips": 4,
+   "streams": 128,
+   "wdtype": "bfp8",
+   "fidelity": "hifi2",
+   "tok_s": 30225.4,
+   "per_stream": 236.1,
+   "ms_per_token": 4.235,
+   "n_out": 384
+  }
+ ]
+}

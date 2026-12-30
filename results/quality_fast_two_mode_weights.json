@@ -1,0 +1,93 @@
+{
+ "windows": 2048,
+ "photon_mode": "open",
+ "scored_positions": "16..511",
+ "photon_loss": 2.2832,
+ "vanilla_loss": 1.1063,
+ "photon_ppl": 9.808,
+ "vanilla_ppl": 3.023,
+ "photon_loss_by_position_in_16": [
+  1.457,
+  1.406,
+  1.4,
+  1.397,
+  4.106,
+  2.015,
+  1.644,
+  1.565,
+  4.678,
+  2.291,
+  1.82,
+  1.673,
+  4.905,
+  2.48,
+  1.926,
+  1.77
+ ],
+ "vanilla_loss_by_position_in_16": [
+  1.11,
+  1.114,
+  1.117,
+  1.108,
+  1.116,
+  1.12,
+  1.099,
+  1.102,
+  1.108,
+  1.096,
+  1.104,
+  1.112,
+  1.097,
+  1.104,
+  1.093,
+  1.099
+ ],
+ "judge_loss_photon": 3.0012,
+ "repeated_4grams_photon": 0.6142,
+ "judge_loss_vanilla": 0.416,
+ "repeated_4grams_vanilla": 0.4875,
+ "judge_loss_real_text": 1.0764,
+ "repeated_4grams_real_text": 0.1812,
+ "samples": [
+  {
+   "prompt": " Lily and Max were playing in the park with their mom.",
+   "photon": " They liked to run, swing and run. They saw a. They also liked to look at the. They saw a. They saw a. \"Look, Max, a bird!\" Lily said.. \"It is. It was brown and white. It \"Yes, it. \"Yes,. \"Yes, it is. It. It is a. \"Can we. It is a bird?\" Max asked. \"No,. \"No,. \"No, Lily. The bird. It is not. It is not. It is not a toy. It. It is not. It is not. She wanted to be free,\" Max said. \"But. She did not. It is not nice. It is is not nice.. It is not. It is not nice. It is. Lily and Max. She did not. She did not want to hurt the. She was scared. She was angry. They did not",
+   "vanilla": " They liked to swing, slide and run on the grass. They saw a big truck with a picture of ice cream on it. They ran to the truck and asked for ice cream. \"Can we have ice cream, please?\" they said. The man in the truck smiled and gave them each a cone with a scoop of ice cream. Lily and Max licked their ice cream and felt happy. But then, a big dog came running towards them. It barked loudly and jumped on the truck. It wanted to eat their ice cream. Lily and Max were scared. They dropped their ice cream and ran away. The dog chased them and tried to bite their ice cream. \"Help, help!\" they cried. Their mom heard them and came to the park. She saw the dog and shooed it away. She picked up Lily and Max and hugged them. \"Don't worry, my loves. The dog is gone. You are safe now.\""
+  },
+  {
+   "prompt": " Once upon a time, there was an adorable little dog named",
+   "photon": " Spot. Spot loved to play with his with his friends.. One day, Spot and his friends, red ball in. Spot wanted to. Spot wanted to play with the ball ball. He asked to the ball and. He would throw it and then run. His friends would. Spot was very Spot was very happy. Spot played with ball all day.. Spot's friends. They all had fun. Spot was Spot was happy to went down, Spot. Spot was a very good dog. Once upon a time, there was a a time, there was a little girl named Tim. Tim loved to play with. One day, she found a big park with her mom. She was very was very happy and excited to play.. At the park the park, she a big tree. She saw a small, she saw a. She wanted to. She wanted to climb the tree.. So, she. So, she. She was very",
+   "vanilla": " Spot. Spot loved to play with his ball. One day, Spot saw a big tree with a hole in it. He thought it would be fun to hide his ball in the hole. Spot put his ball in the hole and went to play. He forgot about it for a while. Later, Spot's friend, a little bird, came to visit. The bird saw the ball in the hole and thought it was a good place to hide it. The bird took the ball and flew away. Spot was sad and missed his ball. He looked for the ball but could not find it. Then, he saw the bird with his ball. Spot was happy to see his ball again. He learned that it is important to take care of his things and not to leave them behind. From that day on, Spot always took care of his things and never lost them again."
+  },
+  {
+   "prompt": " Once upon a time, there was a little boy named Tim",
+   "photon": ". Tim loved to play with his toy. One day,. One day, Tim saw a big park with his mom. He was very. Tim was very happy. Tim saw to play with his saw a big tree. He wanted to climb it. He. He put his. He put his, \"No, I will go up to climb the tree. He was scared. He was scared. Tim's mom, \"Don't. He climbed the. He climbed the tree. He was happy. He played. He was happy. He was happy.",
+   "vanilla": ". Tim loved to play with his toy cars. One day, he found a big, shiny car in his toy box. It was a luxury car, and it was very expensive. Tim wanted to play with it, but he knew it was not his. Tim's mom saw him looking at the car. She said, \"Tim, you can play with the car, but you must be careful. It is expensive and special.\" Tim nodded and promised to be careful. He played with the car all day, making it go fast and slow. Later, Tim's friend, Sam, came over to play. Sam saw the luxury car and wanted to play with it too. Tim remembered what his mom said and told Sam, \"No, Sam. This car is expensive and special. We must be careful with it.\" Sam listened to Tim and they played with the car together. They had lots of fun and were"
+  },
+  {
+   "prompt": " Once upon a time, there was a little boy named Tim",
+   "photon": ". Tim loved to play with his toy. One day,. One day, Tim saw a big park with his mom. He was very. Tim was very happy. Tim saw to play with his saw a big tree. He wanted to climb it. He. He put his. He put his, \"No, I will go up to climb the tree. He was scared. He was scared. Tim's mom, \"Don't. He climbed the. He climbed the tree. He was happy. He looked. He was happy. He was happy. Tim's mom.",
+   "vanilla": ". Tim loved to play with his toy cars. One day, he found a big, shiny car in his toy box. It was the most beautiful car he had ever seen. Tim wanted to play with it, but he didn't know how. Tim's mom saw him looking at the car. She said, \"Tim, you can't play with that car. It's not a toy. It's a special car that can do something special.\" Tim was sad, but he listened to his mom. He went to his room and played with his other cars. He made them zoom and crash on the floor. He made them go fast and slow. He made them go up and down hills. Tim was having so much fun. Then, Tim's mom came into his room. She saw the car and smiled. \"Tim, you are a very good boy. You can play with the car now.\" Tim was so happy. He played"
+  },
+  {
+   "prompt": " Once upon a time there was a lucky girl. She had",
+   "photon": " a special gift. she loved to play. One day,. One day, she went to the the park. She. She was so. She was so happy. She played the park, she. She ran around. She was so happy. She played the sun went down. She was so. She was so happy. She had. She was so. She was so. She was so happy. She had. She had a. She was so. She was so lucky. She had a time, there.",
+   "vanilla": " a special toy that she loved very much. It was a special toy that she could play with every day. One day, the girl was playing with her toy when she heard a loud noise. She looked around and saw a big, scary monster. The monster was coming closer and closer. The girl was very scared. She tried to run away, but the monster was too fast. The monster grabbed the toy and took it away. The girl was very sad. She cried and cried, but no one could help her. The monster took the toy away and the girl never saw it again. The end."
+  },
+  {
+   "prompt": " One day, a small dog named Spot went to play in",
+   "photon": " the park. He saw a big tree and wanted to climb. Spot was very happy and excited. to climb the tree. He looked around. As Spot climbed, he saw a a bird. The. The bird said. Spot wanted to play with the bird. He tried to the tree. The. Spot was sad. Then, Spot unexpected happened. The. Spot had an. Spot was sad. He wanted to the bird. He. The bird flew. Spot was happy again. He played the tree.",
+   "vanilla": " the park. He saw a big tree and wanted to climb it. Spot tried to climb the tree, but he was too small. He felt sad and sat down. A big bird named Blue saw Spot and flew down to him. Blue asked, \"Why are you sad, Spot?\" Spot said, \"I want to climb the tree, but I am too small.\" Blue thought for a moment and said, \"I can help you. I will fly up and push you up.\" Blue flew up to the tree and pushed Spot up. Spot was so happy and said, \"Thank you, Blue!\" But then, something unexpected happened. The tree started to shake and a big, friendly bear came out. The bear said, \"I was hiding in the tree. I was scared, but now I am a nice bear.\" Spot, Blue, and the bear became good friends and played together in the park every day."
+  },
+  {
+   "prompt": " One Tuesday, a big dog named Max met a",
+   "photon": " small cat named Lily. They liked to to play with a to play together. Max was very good and Lily was very. They were very. They were very happy. Max said, \"Let's a big box.. They saw a toy inside.\" They box.\" They opened \"Let's open. They were very excited. But when the box, they. They were very. They played with the toy. They But then, something happened. The box. The box opened. Out came a big, friendly. The cat said. The cat said, \"I am for playing with me I was stuck in Max, and Lily. Now, I Max, and the and Lily were surprised and played together.",
+   "vanilla": " small cat named Lily. Max and Lily liked to play together. They played with a ball and ran around the park. Max was very happy to have a new friend. One day, Max and Lily found a big box. They wanted to see if they could fit inside. Max tried to fit in the box, but he was too big. Lily tried to fit in the box, but she was too big. They both laughed and played in the box. Then, something unexpected happened. The box started to move! Max and Lily were scared. They did not know what was happening. The box opened, and out came a big, friendly bear. The bear said, \"Hello, I am Ben the bear. I was hiding in the box.\" Max and Lily were surprised, but they were not scared anymore. They all played together and had a fun day."
+  },
+  {
+   "prompt": " Once there was a young boy who was very careless. He",
+   "photon": " was always running around and never listened to. One day,. One day, he was playing in the park with his. He was so. He was so happy and he wanted he didn't notice. He was having. He was so busy running around and he tripped and fell. He was so. He was so scared that he started to cry. His. He was so. He was so scared that he started to cry. His. He was so. He was so scared that he ran to cry. He. He was so. He was so scared that he ran to cry. He. He was so. He was so scared that he ran. He was so. He was so. He was so scared that he ran. He was so. He was so. He was so happy. He had. He was so. He was so. He was so brave. He had. He was so. He was so. He was so",
+   "vanilla": " was always running around and making a mess. One day, he was playing in the park when he saw a big, shiny rock. He wanted to pick it up, but he was too careless and he accidentally dropped it. The rock rolled away and he started to cry. He was so sad that he had lost his rock. He looked around and saw a kind old man. The old man said, \"Don't worry, young boy. I can help you find your rock.\" The old man and the boy searched together and eventually they found the rock. The boy was so happy that he hugged the old man. The old man said, \"You are very kind. I'm glad I could help you.\" The boy thanked the old man and ran off to play with his rock. He was so happy that he had been careful and he was able to find his rock."
+  }
+ ]
+}

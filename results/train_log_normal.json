@@ -1,0 +1,137 @@
+{
+ "args": {
+  "model": "vanilla",
+  "data": "../data",
+  "out": "../runs/vanilla",
+  "steps": 8000,
+  "bs": 128,
+  "T": 512,
+  "lr": 0.001,
+  "warmup": 300,
+  "eval_every": 500,
+  "device": "cuda",
+  "seed": 0
+ },
+ "params": 58737152,
+ "log": [
+  {
+   "step": 0,
+   "val_loss": 8.4924,
+   "val_ppl": 4877.423,
+   "minutes": 0.1,
+   "tokens_seen": 0
+  },
+  {
+   "step": 500,
+   "val_loss": 1.8085,
+   "val_ppl": 6.101,
+   "minutes": 5.4,
+   "tokens_seen": 32768000
+  },
+  {
+   "step": 1000,
+   "val_loss": 1.5567,
+   "val_ppl": 4.743,
+   "minutes": 10.6,
+   "tokens_seen": 65536000
+  },
+  {
+   "step": 1500,
+   "val_loss": 1.4591,
+   "val_ppl": 4.302,
+   "minutes": 15.9,
+   "tokens_seen": 98304000
+  },
+  {
+   "step": 2000,
+   "val_loss": 1.3969,
+   "val_ppl": 4.043,
+   "minutes": 21.1,
+   "tokens_seen": 131072000
+  },
+  {
+   "step": 2500,
+   "val_loss": 1.3504,
+   "val_ppl": 3.859,
+   "minutes": 26.3,
+   "tokens_seen": 163840000
+  },
+  {
+   "step": 3000,
+   "val_loss": 1.313,
+   "val_ppl": 3.717,
+   "minutes": 31.6,
+   "tokens_seen": 196608000
+  },
+  {
+   "step": 3500,
+   "val_loss": 1.2822,
+   "val_ppl": 3.605,
+   "minutes": 36.8,
+   "tokens_seen": 229376000
+  },
+  {
+   "step": 4000,
+   "val_loss": 1.2546,
+   "val_ppl": 3.507,
+   "minutes": 42.0,
+   "tokens_seen": 262144000
+  },
+  {
+   "step": 4500,
+   "val_loss": 1.2301,
+   "val_ppl": 3.421,
+   "minutes": 47.3,
+   "tokens_seen": 294912000
+  },
+  {
+   "step": 5000,
+   "val_loss": 1.2091,
+   "val_ppl": 3.351,
+   "minutes": 52.5,
+   "tokens_seen": 327680000
+  },
+  {
+   "step": 5500,
+   "val_loss": 1.1893,
+   "val_ppl": 3.285,
+   "minutes": 57.8,
+   "tokens_seen": 360448000
+  },
+  {
+   "step": 6000,
+   "val_loss": 1.173,
+   "val_ppl": 3.232,
+   "minutes": 63.0,
+   "tokens_seen": 393216000
+  },
+  {
+   "step": 6500,
+   "val_loss": 1.1595,
+   "val_ppl": 3.188,
+   "minutes": 68.2,
+   "tokens_seen": 425984000
+  },
+  {
+   "step": 7000,
+   "val_loss": 1.1498,
+   "val_ppl": 3.158,
+   "minutes": 73.5,
+   "tokens_seen": 458752000
+  },
+  {
+   "step": 7500,
+   "val_loss": 1.1428,
+   "val_ppl": 3.136,
+   "minutes": 78.7,
+   "tokens_seen": 491520000
+  },
+  {
+   "step": 8000,
+   "val_loss": 1.1387,
+   "val_ppl": 3.123,
+   "minutes": 83.9,
+   "tokens_seen": 524288000
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "args": {
+  "what": "check",
+  "model": "both",
+  "size": "600m",
+  "batch": 32,
+  "chips": 1,
+  "n_in": 128,
+  "n_out": 512,
+  "no_trace": false,
+  "wdtype": "bfp8",
+  "fidelity": "hifi2",
+  "no_rope": false,
+  "vocab": 32000
+ },
+ "rows": [],
+ "dec2_latents_pcc": 0.9998125857710474,
+ "dec1_first_logits_pcc": 0.9996460902601054,
+ "first_tokens_equal": "117 of 128",
+ "tokens_equal": "431 of 512",
+ "encode_state_pcc": 0.9998127532017905,
+ "encode_state_pcc_chunk2": 0.9997762012359933,
+ "worst_stream_pcc": 0.9997497605510208,
+ "vanilla_logits_worst_stream_pcc": 0.999703317295329,
+ "vanilla_top1_equal": "181 of 192"
+}

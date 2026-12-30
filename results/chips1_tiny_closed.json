@@ -1,0 +1,43 @@
+{
+ "args": {
+  "what": "bench",
+  "model": "photon",
+  "size": "tiny",
+  "batch": 32,
+  "chips": 1,
+  "n_in": 128,
+  "n_out": 384,
+  "no_trace": false,
+  "wdtype": "bfp8",
+  "fidelity": "hifi2",
+  "no_rope": false,
+  "mode": "closed",
+  "vocab": 4096
+ },
+ "rows": [
+  {
+   "model": "photon_closed",
+   "mode": "read every 16 tokens",
+   "chips": 1,
+   "streams": 32,
+   "wdtype": "bfp8",
+   "fidelity": "hifi2",
+   "tok_s": 25423.5,
+   "per_stream": 794.5,
+   "ms_per_16": 20.139,
+   "n_out": 384
+  },
+  {
+   "model": "photon_closed",
+   "mode": "read at the end",
+   "chips": 1,
+   "streams": 32,
+   "wdtype": "bfp8",
+   "fidelity": "hifi2",
+   "tok_s": 27581.2,
+   "per_stream": 861.9,
+   "ms_per_16": 18.563,
+   "n_out": 384
+  }
+ ]
+}

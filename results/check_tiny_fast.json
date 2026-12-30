@@ -1,0 +1,25 @@
+{
+ "args": {
+  "what": "check",
+  "model": "photon",
+  "size": "tiny",
+  "batch": 32,
+  "chips": 1,
+  "n_in": 128,
+  "n_out": 512,
+  "no_trace": false,
+  "wdtype": "bfp8",
+  "fidelity": "hifi2",
+  "no_rope": false,
+  "mode": "open",
+  "vocab": 4096
+ },
+ "rows": [],
+ "dec2_latents_pcc": 0.9998050524726331,
+ "dec1_first_logits_pcc": 0.9996226700659444,
+ "first_tokens_equal": "123 of 128",
+ "tokens_equal": "459 of 512",
+ "encode_state_pcc": 0.999812224740059,
+ "encode_state_pcc_chunk2": 0.9997698350550874,
+ "worst_stream_pcc": 0.9997023129164813
+}

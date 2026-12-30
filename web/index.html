@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two story models, one Tenstorrent chip</title>
+<style>
+  :root { --bg:#0e1116; --panel:#161b22; --line:#2a313c; --text:#e6e9ee; --dim:#8b95a5; --hier:#4fd1a5; --norm:#7aa7ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.5 -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width:1120px; margin:0 auto; padding:28px 20px 40px; }
+  h1 { font-size:24px; margin:0 0 4px; font-weight:650; }
+  .sub { color:var(--dim); margin:0 0 20px; font-size:15px; }
+  form { display:flex; gap:10px; }
+  input[type=text] { flex:1; padding:12px 14px; font-size:17px; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:8px; outline:none; }
+  input[type=text]:focus { border-color:var(--hier); }
+  button { padding:12px 18px; font-size:16px; font-weight:600; border-radius:8px; border:1px solid var(--line); background:var(--panel); color:var(--text); cursor:pointer; }
+  button.go { background:var(--hier); color:#06241a; border-color:var(--hier); }
+  button:disabled { opacity:.5; cursor:default; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0 14px; color:var(--dim); font-size:14px; }
+  .chip { padding:5px 11px; font-size:14px; font-weight:500; border-radius:999px; }
+  label { margin-left:auto; display:flex; gap:6px; align-items:center; }
+  select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:4px 6px; font-size:14px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:760px) { .cols { grid-template-columns:1fr; } }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; min-height:300px; display:flex; flex-direction:column; }
+  .card h2 { margin:0; font-size:16px; font-weight:650; }
+  .card .what { color:var(--dim); font-size:13px; margin:2px 0 10px; }
+  .hier h2 { color:var(--hier); } .norm h2 { color:var(--norm); }
+  .big { font-size:38px; font-weight:700; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .big small { font-size:15px; font-weight:500; color:var(--dim); margin-left:6px; }
+  .meta { color:var(--dim); font-size:13px; font-variant-numeric:tabular-nums; margin:4px 0 10px; min-height:20px; }
+  .bar { height:4px; background:var(--line); border-radius:2px; overflow:hidden; margin-bottom:12px; }
+  .bar i { display:block; height:100%; width:0; }
+  .hier .bar i { background:var(--hier); } .norm .bar i { background:var(--norm); }
+  .story { font-family:Georgia, "Times New Roman", serif; font-size:17px; line-height:1.55; white-space:pre-wrap; flex:1; }
+  .story b { font-weight:600; color:#fff; }
+  .foot { color:var(--dim); font-size:13px; margin-top:18px; }
+  .verdict { margin:0 0 14px; font-size:18px; min-height:28px; }
+  .verdict strong { color:var(--hier); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Two story models, one Tenstorrent chip</h1>
+  <p class="sub">Type the start of a children's story. A hierarchical model and a normal transformer of the same size both continue it on the chip.</p>
+  <form id="f">
+    <input id="p" type="text" maxlength="200" autocomplete="off" value="Once upon a time, there was a little robot who">
+    <button class="go" id="go">Write</button>
+  </form>
+  <div class="row">
+    <span>Try:</span>
+    <button class="chip" type="button">A small bird could not fly, so</button>
+    <button class="chip" type="button">One day, a brave little boat</button>
+    <button class="chip" type="button">Tom and his dog went to the moon</button>
+    <label>Playback <select id="slow"><option value="1">real time</option><option value="4">4x slower</option><option value="10">10x slower</option></select></label>
+  </div>
+  <p class="verdict" id="v"></p>
+  <div class="cols">
+    <section class="card hier">
+      <h2>Hierarchical model</h2>
+      <div class="what">61M parameters, writes 4 tokens per step</div>
+      <div class="big"><span id="hr">0</span><small>tokens/s</small></div>
+      <div class="meta" id="hm"></div>
+      <div class="bar"><i id="hb"></i></div>
+      <div class="story" id="hs"></div>
+    </section>
+    <section class="card norm">
+      <h2>Normal transformer</h2>
+      <div class="what">59M parameters, 16 layers, one token per step</div>
+      <div class="big"><span id="nr">0</span><small>tokens/s</small></div>
+      <div class="meta" id="nm"></div>
+      <div class="bar"><i id="nb"></i></div>
+      <div class="story" id="ns"></div>
+    </section>
+  </div>
+  <p class="foot" id="foot">Both models run on the same chip, one after the other, and the page plays them back together using the times measured on the chip. Speeds are for one story; the chip writes 32 at once.</p>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let run = 0;
+function esc(s) { return s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function play(side, data, prompt, slow, id) {
+  const ev = data.events, end = ev[ev.length - 1], t0 = performance.now();
+  const [rate, meta, bar, story] = [side + "r", side + "m", side + "b", side + "s"].map($);
+  rate.textContent = Math.round(data.per_stream).toLocaleString();
+  function frame() {
+    if (id !== run) return;
+    const t = (performance.now() - t0) / 1000 / slow;
+    let i = -1;
+    while (i + 1 < ev.length && ev[i + 1].t <= t) i++;
+    const cur = i >= 0 ? ev[i] : {n: 0, text: prompt};
+    const body = cur.text.startsWith(prompt) ? cur.text.slice(prompt.length) : " " + cur.text;
+    story.innerHTML = "<b>" + esc(prompt) + "</b>" + esc(body);
+    bar.style.width = Math.min(100, 100 * t / end.t) + "%";
+    const done = i === ev.length - 1;
+    meta.textContent = cur.n + " tokens in " + Math.min(t, end.t).toFixed(2) + " s" + (done ? ", done" : "");
+    if (!done) requestAnimationFrame(frame);
+  }
+  frame();
+}
+async function go(text) {
+  const id = ++run;
+  $("go").disabled = true; $("v").textContent = "Running on the chip...";
+  for (const k of ["hs", "ns", "hm", "nm"]) $(k).textContent = "";
+  try {
+    const r = await fetch("/generate", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({prompt: text})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || "failed");
+    const slow = Number($("slow").value);
+    play("h", d.hier, d.prompt, slow, id);
+    play("n", d.normal, d.prompt, slow, id);
+    const x = d.hier.per_stream / d.normal.per_stream;
+    $("v").innerHTML = "The hierarchical model wrote <strong>" + x.toFixed(1) + "x faster</strong>. With all " + d.streams +
+      " parallel stories counted: " + d.hier.total.toLocaleString() + " vs " + d.normal.total.toLocaleString() + " tokens/s.";
+    $("foot").textContent = "Both models ran on the same " + (d.chips > 1 ? d.chips + " chips" : "chip") +
+      ", one after the other, and the page plays them back together using the times measured on the chip. Speeds are for one story; " +
+      d.streams + " ran at once.";
+  } catch (e) {
+    $("v").textContent = "Something went wrong. Please try again.";
+  }
+  $("go").disabled = false;
+}
+$("f").addEventListener("submit", e => { e.preventDefault(); const t = $("p").value.trim(); if (t) go(t); });
+document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => { $("p").value = b.textContent; go(b.textContent); }));
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+{
+ "model": "photon_open",
+ "chips": 4,
+ "streams": 128,
+ "n_out": 192,
+ "wdtype": "bfp8",
+ "fidelity": "hifi2",
+ "tok_s": 144933.3,
+ "per_stream": 1132.3,
+ "chips_agree": true,
+ "same_as_host_first_16": 0.9512,
+ "same_as_host_all": 0.5474,
+ "streams_identical_to_host": 2,
+ "stories": [
+  {
+   "prompt": " Once upon a time, there was a little girl named Sue",
+   "chip": ". Sue loved to play with her toys. One day,. One day, Sue found a big box in her room. She was very. Sue was very curious about what was the box and found. Sue opened the. She opened the box and saw a a big, red. She was very and started to play with it. But. She threw it and it made a. Sue was very surprised. She did to play with the. Sue's mom. Sue's mom came into the room. She saw the. She told Sue. She told Sue that the ball was toy. Sue was. Sue was sad. Sue was happy. She played with. She played with.",
+   "host": ". Sue loved to play with her toys. One day,. One day, Sue found a big box in her room. She was very. Sue was very curious about what was the box and found. Sue opened the. She opened the box and saw a a big, red. She was very and started to play with it. But. She threw it and it made her. Sue was very surprised. She did to play with the. Sue's mom. Sue's mom saw the ball and. She saw the. She told Sue. She told Sue that the ball was ball. Sue was Sue was sad,. Sue was happy. She played with with the ball together ball."
+  },
+  {
+   "prompt": " Once upon a time, there was a big, impressive bridge",
+   "chip": ". It was very, there was a. Many animals lived. One day, a little bird came to the bridge.. The bird was. The bird was sad. The bird bird saw a big. The bird saw The bird said, \"Why are you sad?\" The bird The bird said, \"I am sad. I cannot find find my way home The bird wanted to bird. The bird wanted to help. bird. The bird \"I will help bird. The bird is in the tree.\" The bird and bird went on a bird was happy. They walked and walked the bird's home bird's home.. The bird was happy. The bird bird said, \".",
+   "host": ". It was very, there was a. Many animals lived. One day, a little bird came to the bridge.. The bird was. The bird was sad. The bird bird saw a big. The bird saw The bird said, \"Why are you sad?\" The bird The bird said, \"I am sad. I cannot find find my way home The bird wanted to bird. The bird wanted to help. bird. The bird \"I will help bird. The bird is in the tree.\" The bird and bird went on a bird was happy. They walked and walked the bird's home bird's home.. The bird was happy. The bird bird said, \"."
+  },
+  {
+   "prompt": " Once upon a time, there was a brown dog named Max",
+   "chip": ". Max loved to play with his ball. One day,, Max saw a big ball. He. He wanted to. Max wanted to. Max wanted to play with the ball. He tried to. He tried to. Max was sad. He did not. He wanted to. Max was sad. Max was sad. He wanted to. He wanted to. He saw a. Max was sad. Max went home. He wanted to. Max had an. Max was happy. He played with ball. Max was. Max was happy. Max was happy.",
+   "host": ". Max loved to play with his ball. One day,, Max saw a big ball. He. He wanted to. Max wanted to. Max wanted to play with the ball. He tried to ball. He tried. Max was sad. He did not. He wanted to. Max was sad. Max was sad. He wanted to. He wanted to. He saw a. Max was sad. Max went home. He could not. Max had an. Max was happy."
+  },
+  {
+   "prompt": " Once upon a time, there was a little girl named Mia",
+   "chip": ". Mia loved to play with her toys. One day,. One day, Mia found a big box in her room. She was very. Mia was very excited. Mia opened the box and found. Mia opened the. She opened the box and saw many a big, red. She was very. She played with the ball all day. But then,, Mia's mom. Mia was very tired. She wanted not want to play. Mia's mom. Mia's mom said, \"M. She said,. Mia was sad. Mia was sad. She wanted to her mom was right. She said,.",
+   "host": ". Mia loved to play with her toys. One day,. One day, Mia found a big box in her room. She was very. Mia was very excited. Mia opened the box and found. Mia opened the. She opened the box and saw many a big, red. She was very. She played with the ball all day. But then,, Mia's mom. Mia's mom said, \"M. She said,. Mia was sad. Mia was sad. She wanted to \"I am sorry. She said,. Mia's mom said, \"It.\" Mia's mom \"It's okay, Mia. We can get a new.\" Mia smiled. Mia smiled. She Mia was happy again."
+  },
+  {
+   "prompt": " Once upon a time, there was a little bulb. This",
+   "chip": " bulb was very special. It was very. It was a. The bulb was very happy. One. One day,. One day,. One day, the bulb saw a. The bulb was bulb was sad.. The bulb was sad. The bulb wanted to help the. The bulb wanted. The bulb said, \"I will help you.\" The bulb was happy.. The bulb was happy. The bulb bulb and the bulb. The bulb was. The bulb was happy too. They and the bulb were.",
+   "host": " bulb was very special. It lived in. It was a. The bulb was very happy. One day, the bulb. One day,. The bird was sad. It did wanted to play with. The bulb was. The bulb was sad. The bird to find a new. The bird had. The bird had an idea. The bird found a new. The bird found. The bird found a new bulb. bird was happy.. The bird was. The bird was happy too. They bulb was happy too."
+  },
+  {
+   "prompt": " Once upon a time, there was a little boy named Tom",
+   "chip": ". Tom loved to play with his toy. One day,. One day, Tom saw a big park with his mom. He was very. Tom was very happy. At the to play with his. He wanted to. He wanted to play with his toy. He saw a. He saw a. He saw a big, red ball. Tom wanted to. Tom wanted to. He wanted to play with the ball. Tom ran to ball. He threw. He was very happy. But then, something unexpected happened. The ball went. Tom was sad. He looked for. He looked for. The dog had. The dog had the ball. The Tom was happy.. Tom was happy. Tom was happy. He played with the ball.",
+   "host": ". Tom loved to play with his toy. One day,. One day, Tom saw a big park with his mom. He was very. Tom was very happy. At the to play with his. He wanted to. He wanted to play with his toy. He saw a. He saw a. He saw a big, red ball. Tom wanted to. Tom wanted to. He wanted to play with the ball. Tom ran to ball. He threw. He was very happy. But then, something unexpected happened. The ball went. Tom was sad. He looked for. He looked for. The dog had. The dog had the ball. The Tom was happy again. Tom was happy. Tom was happy."
+  },
+  {
+   "prompt": " Once upon a time, there was a little boy named Tim",
+   "chip": ". Tim loved to play with his toy. One day,. One day, he saw a big toy in the store. He was very. Tim was very happy. Tim went to the toy store. Tim asked his. He asked his mom, \"Can I have a toy His mom said, said, \"Yes, you can have to the store.\".\" Tim was very happy. He played with his new toy day. But then. But then,. Tim played with the toy. He. He was very. Tim was sad. Tim was sad. He went home not have his toy.",
+   "host": ". Tim loved to play with his toy. One day,. One day, he saw a big toy in the store. He was very. Tim was very happy. Tim went to the toy store. Tim's mom. He asked his mom, \"Can I have a toy His mom said, said, \"Yes, you can have to the store.\".\" Tim was very toy. He played with his new toy day. He was, Tim saw a. He played with the toy all day. Tim was happy. Tim was happy. Tim was happy too."
+  },
+  {
+   "prompt": " Once upon a time, there was a little dog named Max",
+   "chip": ". Max was a play outside in the. One day,. One day, Max saw a big, red ball in. He wanted to. Max wanted to play with the ball. Max ran to to the ball and. Max tried to push the ball with but it was too. He tried and. He tried again and again. Finally ball did not move. Max was sad. He wanted to play with the ball. Max's friend Max saw a big. He found a big stick. Max. Max was happy the ball. Max ball. Max was happy too. They played with the ball ball all day..",
+   "host": ". Max was a play outside in the. One day,. One day, Max saw a big, red ball in. He wanted to. Max wanted to play with the ball. Max ran to to the ball and. Max tried to push the ball with but it was too. He tried and. He tried again and again. Finally ball did not move. Max was sad. Then, Max saw a big ball He would use his. Max was happy. Max was happy. He played with ball all day.. Max played with. Max was not sad anymore."
+  },
+  {
+   "prompt": " One day, a little boy named Tim had a white paper",
+   "chip": ". He wanted to to draw on the. He wanted to. Tim was very happy. He took to draw a big. He drew a. He drew a big sun, a, and a house. Tim was happy. Tim showed his picture to his friend. She said, \"Wow, Tim, Tim! That's a nice picture!\" Tim smiled and \"Thank you,, \"Thank you, Sue!\" They drew a big sun. They drew a. They had a lot of fun. Tim and Sue were.",
+   "host": ". He wanted to to draw on the. He wanted to. Tim was very happy. He took to draw a big. He drew a. He drew a big sun, a, and a house. Tim was happy. Tim showed his picture to his friend. She said, \"Wow, Tim, Tim! That's a nice picture!\" Tim smiled and \"Thank you,, \"Thank you, Sue!\" They drew a big sun. They drew a. They had a lot of fun. Tim and Sue were."
+  },
+  {
+   "prompt": " Tom and Sam are friends. They like to play soc",
+   "chip": "cer in the. They have a a big ball.. They have fun. One day, they see a big. The dog is. The dog is friendly. He wag to play too.. The dog runs. Tom and Sam are scared. They want to play with. They want to. The dog is fast. The dog to the dog.. The dog runs. He runs to the ball. He dog bites the. He runs away. He runs away. Tom and Sam are sad. They. They are sad. They are sad. They want to. They see a. They see a. They see a man. The man is a dog.. The dog is. The dog is friendly. The dog. The dog is. The dog is. The dog is friendly. The dog The dog is nice. The dog is. The dog is friendly. The dog Tom and Sam are. The dog is. The dog is",
+   "host": "cer in the. They have a a big ball.. They have fun. One day, they see a big. The dog is. The dog is friendly. It has to play too.. The dog runs. Tom and Sam are scared. They want to play with. \"Go away dog. \"Can we play with you?\" Tom asks. The dog barks. He is not nice. He is not want to play. He does not. He wants to play. Tom and. Tom and Sam. They want to. They want to play. They run. They run to. They try to. They throw the ball. The dog dog runs after the. The dog is. He is happy. Tom and Sam. He is happy. He is happy. He is happy. He likes the. He likes the. He is happy. He is happy. He likes to a time, there was a little girl. He has a"
+  },
+  {
+   "prompt": " One day, Peter saw something very special flying in the air",
+   "chip": ". He was so and saw a big and he wanted to. He was so excited that he ran to climb it.. He ran to. He ran to the top and looked. He was so. He was so. He was so happy. He wanted to climb the tree. He was so. He was so excited! He climbed to climb the tree. He was so. He was so high! He was he was flying!. He was so. He was so happy. He had so happy. He. He was so. He was so happy. He had upon a time,. He was so.",
+   "host": ". He was so and saw a big and he wanted to. He was so excited that he ran to climb it.. He ran to. He ran to the top and looked. He was so. He was so. He was so happy. He wanted to climb it.. He was so. He was so high! He was to climb the tree. He was so. He was so high! He was he was flying!. He was so. He was so happy. He had so happy. He. He was so. He was so happy. He had upon a time,. He was so."
+  },
+  {
+   "prompt": " Once there was a poor little girl who wanted a pebble.",
+   "chip": " She asked her mom if she could have she could have it. She was so excited and said yes her mom said no. The little girl. The little girl was so excited. and she was so. She was so. She was so excited to show her to show her mom. She ran around. She was so excited to show her her mom. But. She was so. She was so excited that she forgot to cry. Her. She was so. She was so happy that she had her mom. She. She was so. She was so happy. She had her mom and dad. She was so.",
+   "host": " She asked her mom if she could have she could have it. The little girl said yes, so she was very happy. The little girl. The little girl went to the store and started to play. She was so. She was so excited to show her't wait to show. She was so. She was so excited to show her the pebble. But. But then,. She was so excited that she forgot to cry. Her. She was so. She was so sad. She had to cry. But. She was so. She was so sad. She had her mom what happened. She was so. She was so sad. The little her mom was very. The little girl. She was so sad. She had her pebble. She. She had to."
+  },
+  {
+   "prompt": " Once upon a time, there was a small boy named Tim",
+   "chip": ". Tim loved to play with his toy. One day,. One day, Tim saw a big park with his mom. He was very. Tim was very happy. At the to play with his saw a big tree. He wanted to climb it. He. He put his, \"Be careful. Tim was sad. He wanted to climb the tree.. He wanted to. He wanted to see the tree.. Tim climbed the. He climbed the. He was sad. But he did. He was sad. He was sad. He was sad. The end. a time, there.",
+   "host": ". Tim loved to play with his toy. One day,. One day, he saw a big park with his mom. He was very. Tim was very happy. At the park, Tim saw saw a big tree. He wanted to climb it. He. He put his, \"Be careful, \"Be careful, Tim!\" Tim Tim started to climb. He was having. He was having fun. But then But then, he. He fell down. He fell down and hurt his knee. His mom came. His mom came. She said, \"I told you, Tim. I.\" Tim learned that.\" Tim learned to be careful when climb."
+  },
+  {
+   "prompt": " One day, a little shrimp named Sam had a plan.",
+   "chip": " He wanted to find a big party for his friends. He. Sam was very excited. He wanted to the party.. Sam went to. He asked his friend, the fish, \"Do you. They all said said, \"Yes, Sam! Let!\" They all went the party, Sam. They played games and had fun.. Sam was very. Sam was happy. Sam was happy too. They all.",
+   "host": " He wanted to find a big party for his friends. He. Sam was very excited. He wanted to the party.. Sam went to. He asked his friend, the fish, \"Do you. They all said said, \"Yes, Sam! Let!\" They all went the party, Sam. They played games and had fun.. Sam was very. Sam was happy. Sam was happy too. They all."
+  },
+  {
+   "prompt": " Once upon a time, there was a little penguin named P",
+   "chip": "ip. Pip lived in a cold penguin. He lived. He had many friends, but he, the fish and. One day, day, Pip and his friends were. He wanted to. They were all. Pip said, \"Let's \"Let's play!\" His friends said friends agreed. They all played in the. Pip was. Pip was. They played hide and seek. They They had a lot. They had so. They all had fun. At the end of the day, they went back.",
+   "host": "ip. Pip lived in a cold penguin. He lived. He had many friends, but he, the fish and. One day, Pip and his friends wanted to play. They wanted to to play hide and. Pip said, \"Let's play hide and seek!\" His friends agreed and started to count. Pip ran to hide. P. He found a. He found a big tree and hid. He thought it. His friends looked. They looked and looked, but they could not find P. Then, P Pip found Pip. He was. They all laughed. They all laughed. They all laughed and played more games Pip was happy."
+  },
+  {
+   "prompt": " Once upon a time, there was a little church on a",
+   "chip": " big tree. The was very old and. Many people went. The church was very old and had. One day,. One day,. One day, a little boy came to the church.. The bird was. The people in the church were sad. They did not to help the bird. The little boy wanted to help the He wanted to help the bird. He. The bird was happy. The little boy and the bird. The bird was. The bird was happy too. The The bird was happy. The bird was. The bird was happy too. The. The bird and.",
+   "host": " big tree. The was very old and. It was very. The church was very old and had. One day,. One day, the church. He wanted to make a. The bird was. The bird was. The bird was happy. The bird the church. The. The bird was. The bird was happy. The bird, something unexpected happened. The bird was. The bird was not a bird. was a big,. The bird was was a big, friendly bird. The bird was happy.. The bird and. The bird and the bird became friends. They played together a time, there a time, there was a little girl named Tim. Tim loved to play with. One day, Tim saw a big park with her mom. She was very. Tim was very happy. At the to play with the. Tim saw a. Tim saw a big tree. He. He wanted to. Tim wanted to. Tim wanted to"
+  },
+  {
+   "prompt": " Once upon a time, there was a big jet. This",
+   "chip": " jet was very fast. It could fly It was a very the sky. One day, the jet saw a big cloud. The bird was was sad. The jet wanted to help the bird. The The jet said,, \"I can help you fly high bird was happy. The bird was happy The bird was happy. The jet and jet and the bird. The jet and. The jet and the bird flew high. They were happy. They were happy. The jet was not sad anymore.",
+   "host": " jet was very fast. It could fly It was a very the sky. One day, the jet saw a big cloud. The bird was was sad. The jet wanted to help the bird. The The jet said,, \"I can help you fly high bird was happy. The bird was happy The bird was happy. The jet and jet and the bird. The jet and. The jet and the bird flew high. They were happy. They were happy. The jet was not sad anymore."
+  },
+  {
+   "prompt": " Once upon a time, there was a boy named Tom.",
+   "chip": " Tom had a big. He liked to to play with his. One day, Tom saw a big park to play.. He wanted to. Tom wanted to play with the ball. Tom saw a. He saw a. He saw a ball. He wanted was a ball.. Tom wanted to. Tom wanted to play with the ball He threw the ball ball. He kicked. He kicked the ball. The ball went far away.. Tom was happy. Tom was sad. He went home the ball. He. He went home. He was happy.",
+   "host": " Tom had a big. He liked to to play with his. One day, Tom saw a big park to play.. He wanted to. Tom wanted to play with the kids. Tom saw a. He saw a. He saw a girl. The girl was playing with a. Tom wanted to. Tom wanted to play with the girl. He said,. He said,. The girl was nice. They played not want to play. Tom was sad. He wanted to play with the girl. Then, something. He went to. He went to the girl. The girl saw Tom.. The girl was. The girl was nice. Tom and Tom. Tom was. They played together. They played together. They were happy."
+  },
+  {
+   "prompt": " \"Look out!\" shouted Mommy. Little Johnny looked up",
+   "chip": " at the sky.. \"What is. \"What is. \"What is that?\" asked John. \"That's. \"That's. \"That's a big, round Mommy said. \". \"It's. He wanted to see it.\" John.\" John was curious. \"That's. \"That's a very special thing. It's a. \"It's. \"It's a very special thing said. John was. John was so. He wanted to keep it. He. He asked Mommy. \"No,. \"It's too expensive. We. \"It's. \"It's. He wanted to keep it.\" Mommy Mommy smiled. \". \"That's. \"That's a very special thing. \"But it it. It's. He was happy to have it.\". He was happy. He was happy. He was happy.",
+   "host": " at the sky.. \"What is. \"What is. \"What is that?\" asked John. \"That's. \"That's. \"That's a big, round Mommy said. \". \"It's. He wanted to see it.\" Mommy.\" Mommy smiled.. \"That's. \"That's a very special thing. It's a it?\" John nodded. \"It's so cool!\" he. Mommy smiled.. \"It's. \"It's a very special thing. Let's go it?\" John nodded. He was so excited. He ran't wait to see. He ran around."
+  },
+  {
+   "prompt": " One day, a little girl named Mia found a microphone.",
+   "chip": " She was very happy and wanted to sing. Mia wanted to. Mia wanted to sing a song for her friend, Tom. She asked her. She asked her mom, \"Can you help me sing?\" Tom said, said, \"Yes, I can help you.\" They sang.\" They went to. They sang a song for the microphone. Mia was happy. Mia and Tom. Mia and Tom sang a song.. They sang songs. They were happy. They were happy.",
+   "host": " She was very happy and wanted to sing. Mia wanted to. Mia wanted to sing a song for her friend, Tom. She asked her. She asked her mom, \"Can you help me sing?\" Tom said, said, \"Yes, I can help you.\" They sang.\" Mia and Tom and Tom sang a happy song. They sang a song about. They were happy. They were happy. Mia and Tom microphone."
+  },
+  {
+   "prompt": " Once upon a time, there was a little boy named Tom",
+   "chip": ". Tom loved to play with his toy. One day,. One day, Tom saw a big park with his mom. He was very. Tom was very happy. At the to play with his. He wanted to. He wanted to play with his toy. He saw a. He put his. He saw a big tree. Tom. Tom wanted to. Tom wanted to. He wanted to climb the tree.. Tom climbed the. He put his. He climbed up. He was happy. He was happy. He was happy. He was happy.",
+   "host": ". Tom loved to play with his toy. One day,. One day, Tom saw a big park with his mom. He was very. Tom was very happy. At the to play with his saw a big tree. He wanted to climb it. Tom. He put his, \"Be careful. Tom was sad. He wanted to climb the tree.. He wanted to. He wanted to see the whole park. Tom climbed the. He climbed the. He was sad. But he did. He looked down. He was sad. He was sad. Tom's mom. He went home. She said,. Tom was sad."
+  },
+  {
+   "prompt": " One day, a gray cat named Tom went for a walk",
+   "chip": ". He saw a big tree and wanted. Tom wanted to. Tom wanted to climb the tree,. He saw a. He saw a. He saw a bird. The bird. The bird was. Tom said,. Tom said, \"Hello, bird! I want to The bird said,, \"Yes, Tom! I am.\" Tom was happy. He wanted to. They played together. Then, something something unexpected happened.. The bird said. The bird said, \"I am a magic bird. Tom was surprised. Tom was surprised. The magic bird said \"I can help. Tom and the. Tom and the magic bird became friends They had fun. fun.",
+   "host": ". He saw a big tree and wanted. Tom wanted to. Tom wanted to climb the tree,. He saw a. He saw a. He saw a bird. The bird. The bird was. Tom said,. Tom said, \"Hello, bird! I want to The bird said,, \"Yes, Tom! I am.\" Tom was happy. He did not. He wanted to see the bird.. Tom climbed down. The bird said. The bird was happy. Tom and, \"I am. Tom was sad. Tom was sad. He said, \"I am sorry. The bird flew."
+  },
+  {
+   "prompt": " Once upon a time, there was a little girl named Lily",
+   "chip": ". She loved to play with her toys. One day,. One day, she found a big box in her room. She was very. Lily was very excited. Lily opened the box and found. She opened the. She opened the box and saw many a big, soft. She was very. She played with the ball all day. But then,, Lily's mom. She was very sad. She told not want to stop. Lily was sad. Lily was sad. She wanted to want to make her. She said sorry. She said, \"I am sorry. I will not mom hugged her and. Lily learned to be careful with her.",
+   "host": ". She loved to play with her toys. One day,. One day, she found a big box in her room. She was very. Lily was very excited. Lily opened the box and found. She opened the. She opened the box and saw many a big, soft. She was so. She played with the ball all day. But then,, Lily's mom. Lily's mom said, \"Lily. She said,. Lily was sad. Lily was sad. She did not \"I am sorry. She said,. She said, \"I am sorry.\" Her mom hugged mom hugged her and. She said, \"It's okay, Lily. We.\" They cleaned the.\" They went to the store. Lily Lily was happy again."
+  },
+  {
+   "prompt": " Anna and Ben are twins. They like to play outside in",
+   "chip": " the sun. They have a big yard a big tree with. They want to climb the tree and the tree. \". \"Let's the tree!\" Ben says. \"It to the tree and and climbs up. \"OK, Ben!\" Anna says. They run to. They run to tree and start to climb. They see happy and proud.. They are happy. They are happy. But then, a loud noise.. It is a. It is a big dog. The is angry. It. It is angry. It is angry. It wants to Ben. It wants. \"Help!\". They run away. They run away. They run to. They run to. They are safe. They are safe. They are safe. They are safe. They are safe. They are happy. They are friends. They are happy. They are happy.",
+   "host": " the sun. They have a big yard a big tree with. They want to climb the tree and the tree. \". \"Let's the tree!\" Ben says. \"Wes up the tree and climbs up. \"OK, Ben!\" Anna says. They run to. They hold hands tree and start to climb. They feel happy and proud.. They see a. They see a bird. The bird. It is a. It is a. \"Wow, look at the bird!\" Ben says. \"It is so!\" \"Yes, it is!\" Anna says. \"It. \"It is. They see a bird!\" They hear. They see a. They see a. They see a bird. The bird is angry. It. It is a. \"Hello, bird!\" Anna says says. \"Do you want to play?\" \"I am Anna and Ben.. \"I am \"I am a. \"I am"
+  },
+  {
+   "prompt": " Ben and Mia liked to travel in their backyard. They had",
+   "chip": " a big yard with a big yard.. They also had to look for bugs and bugs. One day, they saw a big hole in. One day, they saw a big hole in the hole. They wanted to. They wanted to see what was inside. They looked around hole. They saw hole. They saw a big hole.. They were scared. They were scared. They were scared. They wanted to the hole. They. They saw a. They saw a hole. It was was a bear.. It was a. It was a bear. The bear was sleeping. It. It was a. It was a bear. The bear Mia were scared.. It was a. It was a bear. The bear was a bear.. It was a. It wanted to eat them. It Mia were scared.. They wanted to. They wanted to run away. But They wanted to go. They ran to. They wanted to",
+   "host": " a big yard with a swing, a. They also had to look for bugs and bugs. One day, they saw a big tree with. One day, they saw a big tree with many leaves. They wanted to and shiny. Ben said, \"Let and picked some leaves. They saw a. They are pretty and pretty. We picked some leaves and. They were sweet. They were happy. They picked some the tree. They. They were happy. They were happy. They said, a big dog.. They saw a. They saw a squirrel. The squirrel was brown and furry. It was a. It was a squirrel. The squirrel to the tree.. They wanted to. They wanted to play with the squirrel They ran to the. They said, squirrel. The squirrel said, \"Hello. It wanted to. They ran away. They said, \"Bye, squirrel squirrel. We are. We are friends squirrel said, \""
+  },
+  {
+   "prompt": " One day, a little girl named Jane went to her books",
+   "chip": "case. She saw. She saw a bookshelf.. Jane liked to read the books.. She opened the books. She saw. Jane saw a book. The book was a novel.. She wanted to. She wanted to read it. Jane. Jane opened the. She read the. She read the words. She read was happy. She. She read the. She read the novel. Jane was was happy.",
+   "host": "case. She saw She saw a big bookshelf.. Jane liked to look at the books. She opened the books. She saw. Jane saw a big book on the. She wanted to. She wanted to. She wanted to read the book.. Jane tried to book. She tried book. She saw a picture of a. She was happy. She was happy. She was happy."
+  },
+  {
+   "prompt": " Once upon a time, there was a big dog named Max",
+   "chip": ". Max was a play with his ball. He would run. One day, Max saw a big cat. The cat. He wanted to. Max wanted to play with the cat. Max said, cat did not want. The cat was scared. Max did not want to play. Max had an. Max had an idea. He would to the cat,. The cat liked cat liked the ball. Max and the cat played with the. The cat was. The cat was happy. Max and Max and the cat. Max and the. Max and the cat played together. They were happy.. They were happy.",
+   "host": ". Max was a play with his ball. He would run. One day, Max saw a big cat. The cat. He wanted to. Max wanted to play with the cat. Max said, cat did not want. The cat was scared. Max did not want to play. Max had an. Max had an idea. He would to the cat,. The cat liked cat liked the ball. Max and the cat played with the. The cat was. The cat was happy. Max and Max and the cat. Max and the. Max and the cat played together. They were happy.. They were happy."
+  },
+  {
+   "prompt": " One day, a polite cat named Max went for a walk",
+   "chip": ". He saw a big tree and wanted. Max was very. Max wanted to climb the tree.. He saw a. He saw a. Max saw a bird. The bird said, \"Hi. Max said,. Max wanted to be friends with the The bird said, \"Okay, but. Max was sad. He wanted to know what to do. Max and the. The bird said, \"I can be friends.\" Max.\" Max and the. They played together. They had fun.",
+   "host": ". He saw a big tree and wanted. Max was very. Max wanted to climb the tree. the tree. He. He saw a. Max saw a bird. The bird said, \"Hi. Max said,. Max wanted to be friends with the The bird said, \"I can help, \"Okay, I will help you.\" Max and the Max and the bird. They played together. They had fun. The bird was. Max and the. The bird said, \"Thank you, Max.\" Max.\" Max and the.\" Max and the bird played together. They had fun.."
+  },
+  {
+   "prompt": " Jen and Ben are twins. They like to watch TV after",
+   "chip": " lunch. They have to watch TV after. They want to. They want to watch TV. But. \"Mom,. They see a. She says it is time to go. It is fun. \"No,. \"No, we are not done to go. It. \"Mom,. \"No, we want to watch to watch TV.. \"No,. \"No, we are not done to watch TV.. You are not. You have to wait. You have Mom says. \". \"But we. They are sad. We want to watch TV. We. \"Me too. \"No, we are not done to watch TV.. You are not. We want to watch TV.\" Mom says. Mom s. She is not. She is not happy. She is, you are being. She is not. She is not happy. She is, you are being. You are being. You have to",
+   "host": " lunch. But they they do not like. They want to. They want to watch TV. One. One day,. They see a. She says they can watch a movie. They say they. They say they. They say they will watch the movie. Mom and Dad. She says they. She says they have to be good. She says they they have to be. She says they have to be good. She says they. They say they. They say they will be good.. They say they. They say they. They say they will be good.. They say they. They say they. They say they will be good.. They say they. They say they. They say they will be good.. They say they. They say they. They say they will be good.. They say they. They say they. They say they will be good.. They say they. They say they. They say they"
+  },
+  {
+   "prompt": " Once upon a time, there was a young boy named Tim",
+   "chip": ". Tim loved to play with his toy. One day,, he saw a big, red ball. He wanted to was very happy and. Tim wanted to play with the ball ball. He asked. He asked his. He tried to kick the ball, but it was too. Tim was sad. Tim was sad. He wanted to play with the ball. He asked his. He asked his mom for help.. His mom said. Tim was happy. Tim was happy. He played with the ball all day.",
+   "host": ". Tim loved to play with his toy. One day,, he found a big box in his. He was very was very happy and. Tim was very happy. Tim opened box. Inside the. Tim opened the. He opened the box and saw a a big, red. He was very. He played with the ball all day. But then,, something unexpected happened. Tim was very surprised. The ball not know that the. Tim was sad. Tim was sad. He did not the ball. He. The ball started. The ball was not a ball. was a big,. The ball was. Tim was happy. He played with the ball all day."
+  },
+  {
+   "prompt": " Once upon a time, there was a little boy named Tim",
+   "chip": ". Tim loved to play with his toy. One day,. One day, Tim saw a big toy in the store. He was very. Tim was very happy. Tim went to the toy store. Tim asked his. He asked his mom, \"Can I have a toy His mom said, said, \"Yes, you can have to the store.\".\" Tim was very toy. He played with his new toy day. He was. But then,. He played with the toy. He. Tim was sad. Tim was sad. Tim was sad. He went home not have a toy.",
+   "host": ". Tim loved to play with his toy. One day,. One day, Tim saw a big toy in the store. He was very. Tim was very happy. Tim asked to the toy store. Tim asked his toy. He asked his mom, \"Can I have a toy car?\" His said, \"Yes, you can have to the store.\".\" Tim was very happy. He played with his toy car day. But then. But then,. Tim played with the toy car.. He was sad. Tim was sad. Tim was sad too. They could not have a toy."
+  },
+  {
+   "prompt": " Once upon a time, there was a young puppy named Buddy",
+   "chip": ". Buddy loved to play with his friends. He loved to. One day, Buddy and his friends park to play with. He wanted to. Buddy wanted to play with his friends. He asked his. He saw a. He saw a big tree. Buddy. Buddy wanted to. Buddy wanted to. Buddy wanted to play with the tree. He tried to. He jumped and. Buddy was sad. He did not. He wanted to. Buddy was sad. Buddy was sad. He went home play with the ball. He saw a. He was happy. Buddy played with the tree. He. Buddy was happy. Buddy was happy.",
+   "host": ". Buddy loved to play with his friends. One day,. One day, Buddy and his friends park to play with. They were having. Buddy wanted to play with his friends. He saw a. He saw a. He looked and saw a big tree Buddy wanted to play Buddy wanted to play Buddy wanted to play with the birds. Buddy ran to the the tree. He. Buddy was sad. He did not want to play with. He looked around. He went back to the tree.. Buddy was happy. Buddy was happy. Buddy was happy. He played with."
+  }
+ ]
+}

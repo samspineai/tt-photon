@@ -1,0 +1,123 @@
+{
+ "args": {
+  "size": "600m",
+  "vocab": 32768,
+  "heads": 26,
+  "n_in": 128,
+  "n_out": 512,
+  "batches": "1,32,128,512",
+  "models": "photon_closed,photon_open,vanilla"
+ },
+ "device_name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+ "torch": "2.14.1+cu130",
+ "rows": [
+  {
+   "model": "photon_closed",
+   "size": "600m",
+   "batch": 1,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 496.9,
+   "per_stream": 496.9
+  },
+  {
+   "model": "photon_closed",
+   "size": "600m",
+   "batch": 32,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 12828.6,
+   "per_stream": 400.9
+  },
+  {
+   "model": "photon_closed",
+   "size": "600m",
+   "batch": 128,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 38065.0,
+   "per_stream": 297.4
+  },
+  {
+   "model": "photon_closed",
+   "size": "600m",
+   "batch": 512,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 68863.6,
+   "per_stream": 134.5
+  },
+  {
+   "model": "photon_open",
+   "size": "600m",
+   "batch": 1,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 1191.1,
+   "per_stream": 1191.1
+  },
+  {
+   "model": "photon_open",
+   "size": "600m",
+   "batch": 32,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 28265.7,
+   "per_stream": 883.3
+  },
+  {
+   "model": "photon_open",
+   "size": "600m",
+   "batch": 128,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 62655.6,
+   "per_stream": 489.5
+  },
+  {
+   "model": "photon_open",
+   "size": "600m",
+   "batch": 512,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 87865.7,
+   "per_stream": 171.6
+  },
+  {
+   "model": "vanilla",
+   "size": "600m",
+   "batch": 1,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 212.8,
+   "per_stream": 212.8
+  },
+  {
+   "model": "vanilla",
+   "size": "600m",
+   "batch": 32,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 4454.8,
+   "per_stream": 139.2
+  },
+  {
+   "model": "vanilla",
+   "size": "600m",
+   "batch": 128,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 10303.9,
+   "per_stream": 80.5
+  },
+  {
+   "model": "vanilla",
+   "size": "600m",
+   "batch": 512,
+   "n_in": 128,
+   "n_out": 512,
+   "tok_s": 14773.4,
+   "per_stream": 28.9
+  }
+ ]
+}

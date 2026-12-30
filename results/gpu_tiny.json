@@ -1,0 +1,150 @@
+{
+ "args": {
+  "size": "tiny",
+  "vocab": 4096,
+  "heads": null,
+  "n_in": 128,
+  "n_out": 384,
+  "batches": "1,32,128,512,2048",
+  "models": "photon_closed,photon_open,vanilla"
+ },
+ "device_name": "NVIDIA RTX PRO 5000 72GB Blackwell",
+ "torch": "2.14.1+cu130",
+ "rows": [
+  {
+   "model": "photon_closed",
+   "size": "tiny",
+   "batch": 1,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 673.5,
+   "per_stream": 673.5
+  },
+  {
+   "model": "photon_closed",
+   "size": "tiny",
+   "batch": 32,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 19499.5,
+   "per_stream": 609.4
+  },
+  {
+   "model": "photon_closed",
+   "size": "tiny",
+   "batch": 128,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 66981.6,
+   "per_stream": 523.3
+  },
+  {
+   "model": "photon_closed",
+   "size": "tiny",
+   "batch": 512,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 182102.4,
+   "per_stream": 355.7
+  },
+  {
+   "model": "photon_closed",
+   "size": "tiny",
+   "batch": 2048,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 308475.4,
+   "per_stream": 150.6
+  },
+  {
+   "model": "photon_open",
+   "size": "tiny",
+   "batch": 1,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 1675.0,
+   "per_stream": 1675.0
+  },
+  {
+   "model": "photon_open",
+   "size": "tiny",
+   "batch": 32,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 45136.2,
+   "per_stream": 1410.5
+  },
+  {
+   "model": "photon_open",
+   "size": "tiny",
+   "batch": 128,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 139172.9,
+   "per_stream": 1087.3
+  },
+  {
+   "model": "photon_open",
+   "size": "tiny",
+   "batch": 512,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 288215.9,
+   "per_stream": 562.9
+  },
+  {
+   "model": "photon_open",
+   "size": "tiny",
+   "batch": 2048,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 387413.3,
+   "per_stream": 189.2
+  },
+  {
+   "model": "vanilla",
+   "size": "tiny",
+   "batch": 1,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 273.8,
+   "per_stream": 273.8
+  },
+  {
+   "model": "vanilla",
+   "size": "tiny",
+   "batch": 32,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 7202.3,
+   "per_stream": 225.1
+  },
+  {
+   "model": "vanilla",
+   "size": "tiny",
+   "batch": 128,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 21786.4,
+   "per_stream": 170.2
+  },
+  {
+   "model": "vanilla",
+   "size": "tiny",
+   "batch": 512,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 44596.6,
+   "per_stream": 87.1
+  },
+  {
+   "model": "vanilla",
+   "size": "tiny",
+   "batch": 2048,
+   "n_in": 128,
+   "n_out": 384,
+   "tok_s": 60803.9,
+   "per_stream": 29.7
+  }
+ ]
+}

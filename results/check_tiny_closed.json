@@ -1,0 +1,31 @@
+{
+ "args": {
+  "what": "check",
+  "model": "photon",
+  "size": "tiny",
+  "batch": 32,
+  "chips": 1,
+  "n_in": 128,
+  "n_out": 512,
+  "no_trace": false,
+  "wdtype": "bfp8",
+  "fidelity": "hifi2",
+  "no_rope": false,
+  "mode": "closed",
+  "vocab": 4096
+ },
+ "rows": [],
+ "closed_first_latent_pcc": 0.9995935322973851,
+ "closed_first_logits_pcc": 0.9993882149964564,
+ "closed_first_unit_equal": "112 of 128",
+ "closed_tokens_equal_by_unit": [
+  112,
+  97,
+  81,
+  66,
+  62,
+  51,
+  39,
+  33
+ ]
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "op": "add",
+  "us": 5.2
+ },
+ {
+  "op": "mul",
+  "us": 5.2
+ },
+ {
+  "op": "rms_norm",
+  "us": 17.8
+ },
+ {
+  "op": "linear D->D bf16 tuned",
+  "us": 32.5
+ },
+ {
+  "op": "linear D->3D bf16 tuned",
+  "us": 59.2
+ },
+ {
+  "op": "linear D->F bf16 tuned",
+  "us": 35.3
+ },
+ {
+  "op": "linear F->D bf16 tuned",
+  "us": 72.4
+ },
+ {
+  "op": "linear D->D bfp8 tuned",
+  "us": 27.5
+ },
+ {
+  "op": "linear D->D bfp8 default",
+  "us": 28.5
+ },
+ {
+  "op": "linear D->3D bfp8 tuned",
+  "us": 37.1
+ },
+ {
+  "op": "linear D->3D bfp8 default",
+  "us": 35.2
+ },
+ {
+  "op": "linear D->F bfp8 tuned",
+  "us": 21.0
+ },
+ {
+  "op": "linear D->F bfp8 default",
+  "us": 32.3
+ },
+ {
+  "op": "linear F->D bfp8 tuned",
+  "us": 59.7
+ },
+ {
+  "op": "linear F->D bfp8 default",
+  "us": 66.7
+ },
+ {
+  "op": "linear D->D bfp4 tuned",
+  "us": 27.4
+ },
+ {
+  "op": "linear D->3D bfp4 tuned",
+  "us": 27.6
+ },
+ {
+  "op": "linear D->F bfp4 tuned",
+  "us": 19.1
+ },
+ {
+  "op": "linear F->D bfp4 tuned",
+  "us": 59.5
+ },
+ {
+  "op": "qkv_heads_decode",
+  "us": 43.0
+ },
+ {
+  "op": "qkv_heads + 2 cache writes",
+  "us": 163.4
+ },
+ {
+  "op": "qkv_heads + 2 cache writes + attention (pos 300)",
+  "us": 372.6
+ },
+ {
+  "op": "lm head D->32000 bfp8, 32 rows",
+  "us": 160.1
+ },
+ {
+  "op": "lm head D->32000 bfp8, 128 rows",
+  "us": 204.1
+ },
+ {
+  "op": "untilize + argmax, 128 rows",
+  "us": 928.2
+ }
+]
