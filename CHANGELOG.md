@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- CI workflow that runs `make check` on every push and pull request.
+
 ## 0.2.0
 
 - Package layout: `photon/` (model and chip code), `scripts/` (no Tenstorrent hardware), `chip/` (needs chips).

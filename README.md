@@ -1,5 +1,7 @@
 # tt-photon
 
+[![checks](https://github.com/samspineai/tt-photon/actions/workflows/ci.yml/badge.svg)](https://github.com/samspineai/tt-photon/actions/workflows/ci.yml)
+
 A small hierarchical language model in the style of Fujitsu's [PHOTON](https://arxiv.org/abs/2512.20687), trained
 from scratch on TinyStories and running on **Tenstorrent Blackhole chips** with TTNN, next to a normal transformer of
 the same size. Everything is measured: text quality, speed on one and four chips, and speed on one GPU.
