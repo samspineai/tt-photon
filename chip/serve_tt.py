@@ -1,6 +1,6 @@
 """Side-by-side demo: type a story opening, and the hierarchical model (closed-loop) and the normal model each
 continue it on the chip(s). The page then plays both back with the timings measured on the chips.
-usage: serve_tt.py --photon photon_dual.pt --vanilla vanilla.pt [--tokenizer tokenizer.json] [--chips 1] [--port 8377]
+usage: chip/serve_tt.py --hierarchical photon_dual.pt --normal vanilla.pt [--tokenizer tokenizer.json] [--chips 1] [--port 8377]
 
 The two models run one after the other on the same chips (each alone, 32 streams per chip, all carrying the same
 prompt), so the comparison is like for like. Listens on 127.0.0.1 only."""
@@ -16,14 +16,19 @@ import torch
 import ttnn
 from tokenizers import Tokenizer
 
-import photon_ref as pr
-from tt_photon import CFG
-from tt_photon_b import TtPhotonB, TtVanillaB, read, use_mesh
+import sys as _sys
+from pathlib import Path as _Path
+
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # so it runs without installing the package
+
+from photon import model as pr
+from photon.tt_single import CFG
+from photon.tt_streams import TtPhotonB, TtVanillaB, read, use_mesh
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--photon", required=True)
-ap.add_argument("--vanilla", required=True)
-ap.add_argument("--tokenizer", default=str(Path(__file__).parent / "tokenizer.json"))
+ap.add_argument("--hierarchical", "--photon", dest="photon", required=True)
+ap.add_argument("--normal", "--vanilla", dest="vanilla", required=True)
+ap.add_argument("--tokenizer", default=str(Path(__file__).parent.parent / "tokenizer.json"))
 ap.add_argument("--chips", type=int, default=1)
 ap.add_argument("--port", type=int, default=8377)
 ap.add_argument("--n-out", type=int, default=256)
@@ -125,7 +130,7 @@ if not hasattr(ttP, "trace"):
     ttP.trace = None
 print("warm-up:", json.dumps({k: (v if not isinstance(v, dict) else {x: y for x, y in v.items() if x != "events"})
                               for k, v in generate("Once upon a time, there was a little robot").items()}), flush=True)
-PAGE = (Path(__file__).parent / "web" / "index.html").read_bytes()
+PAGE = (Path(__file__).parent.parent / "web" / "index.html").read_bytes()
 
 
 class H(BaseHTTPRequestHandler):

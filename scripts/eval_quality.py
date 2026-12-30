@@ -1,7 +1,7 @@
 """Fair quality comparison on the validation set: both models scored on the same tokens (positions 16..T-1 of the same
 windows), plus PHOTON's loss by position inside the 16-token chunk and a judge score: how likely the normal model
 finds each model's greedy continuations.
-usage: eval_quality.py --data <dir> --photon runs/photon/last.pt --vanilla runs/vanilla/last.pt --out quality.json"""
+usage: scripts/eval_quality.py --data <dir> --hierarchical runs/hierarchical/last.pt --normal runs/normal/last.pt --out quality.json"""
 
 import argparse
 import json
@@ -12,18 +12,25 @@ import torch
 import torch.nn.functional as F
 from tokenizers import Tokenizer
 
-import photon_ref as pr
+import sys as _sys
+from pathlib import Path as _Path
+
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # so it runs without installing the package
+
+from photon import model as pr
+from photon import names
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", required=True)
-ap.add_argument("--photon", required=True)
-ap.add_argument("--vanilla", required=True)
+ap.add_argument("--hierarchical", "--photon", dest="photon", required=True)
+ap.add_argument("--normal", "--vanilla", dest="vanilla", required=True)
 ap.add_argument("--out", default="quality.json")
 ap.add_argument("--T", type=int, default=512)
 ap.add_argument("--windows", type=int, default=2048)
 ap.add_argument("--device", default="cuda")
-ap.add_argument("--mode", default="open", choices=["open", "closed"])
+ap.add_argument("--mode", default="closed", choices=["closed", "fast", "open"], help="closed-loop (default) or fast; open is the old name for fast")
 a = ap.parse_args()
+a.mode = names.mode(a.mode)
 pr.VOCAB = 4096
 dev = torch.device(a.device)
 valid = np.load(f"{a.data}/valid.npy")

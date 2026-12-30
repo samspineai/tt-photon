@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tt-photon"
+version = "0.2.0"
+description = "A small hierarchical (PHOTON-style) language model trained on TinyStories, with TTNN versions for Tenstorrent Blackhole chips"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "numpy>=1.26", "tokenizers>=0.19"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["photon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: builds the paper's 600M and 1.2B shapes (about 8 GB of RAM)"]
+
+[tool.black]
+line-length = 120

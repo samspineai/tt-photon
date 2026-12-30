@@ -8,8 +8,8 @@ piece is whole tiles, and use an attention mask that lets a row see only earlier
 import torch
 import ttnn
 
-from photon_ref import C1, C2, OPTS, R, rope_table
-from tt_photon import CFG, decode_matmul_cfg
+from photon.model import C1, C2, OPTS, R, rope_table
+from photon.tt_single import CFG, decode_matmul_cfg
 
 MESH = {"mapper": None, "composer": None}
 

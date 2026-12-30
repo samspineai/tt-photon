@@ -7,7 +7,12 @@ import time
 import torch
 import ttnn
 
-from tt_photon import decode_matmul_cfg
+import sys as _sys
+from pathlib import Path as _Path
+
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # so it runs without installing the package
+
+from photon.tt_single import decode_matmul_cfg
 
 D, F, H, DH, K = 1664, 4096, 26, 64, 64
 dev = ttnn.open_mesh_device(ttnn.MeshShape(1, 1), trace_region_size=200_000_000)

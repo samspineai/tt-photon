@@ -1,5 +1,5 @@
 """Many streams on one chip or a row of chips: check against the torch reference, then time.
-usage: bench_tt.py --what check|bench [--model photon|vanilla|both] [--batch 32] [--chips 1] [--n-in 128 --n-out 512]"""
+usage: chip/bench_tt.py --what check|bench [--model hierarchical|normal|both] [--mode closed|fast] [--batch 32] [--chips 1] [--n-in 128 --n-out 512]"""
 
 import argparse
 import json
@@ -8,10 +8,16 @@ import time
 import torch
 import ttnn
 
-import photon_ref as pr
+import sys as _sys
+from pathlib import Path as _Path
 
-from tt_photon import CFG  # noqa: E402
-from tt_photon_b import TtPhotonB, TtVanillaB, dev_t, read, use_mesh  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # so it runs without installing the package
+
+from photon import model as pr
+from photon import names
+
+from photon.tt_single import CFG  # noqa: E402
+from photon.tt_streams import TtPhotonB, TtVanillaB, dev_t, read, use_mesh  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--what", default="check")
@@ -25,10 +31,11 @@ ap.add_argument("--no-trace", action="store_true")
 ap.add_argument("--wdtype", default="bf16", choices=["bf16", "bfp8", "bfp4"])
 ap.add_argument("--fidelity", default="hifi4", choices=["hifi4", "hifi2", "lofi"])
 ap.add_argument("--no-rope", action="store_true")
-ap.add_argument("--mode", default="open", choices=["open", "closed"])
+ap.add_argument("--mode", default="closed", choices=["closed", "fast", "open"], help="closed-loop (default) or fast; open is the old name for fast")
 ap.add_argument("--vocab", type=int, default=32000)
 ap.add_argument("--out", default="tt_result.json")
 a = ap.parse_args()
+a.mode, a.model = names.mode(a.mode), names.model(a.model)
 pr.OPTS.update(heads=26 if a.size == "600m" else None, rope=not a.no_rope)  # 600m: 64-wide heads, same matrices
 pr.VOCAB = a.vocab
 CFG["wdtype"] = {"bf16": ttnn.bfloat16, "bfp8": ttnn.bfloat8_b, "bfp4": ttnn.bfloat4_b}[a.wdtype]

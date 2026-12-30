@@ -1,5 +1,5 @@
 """GPU timing of the three decoders (random weights, eager PyTorch, bf16), same token counts as the chip runs.
-usage: bench_gpu.py --size tiny --vocab 4096 --n-in 128 --n-out 384 --batches 32,128,512,2048 --out gpu_tiny.json"""
+usage: scripts/bench_gpu.py --size tiny --vocab 4096 --n-in 128 --n-out 384 --batches 32,128,512,2048 --out gpu_tiny.json"""
 
 import argparse
 import json
@@ -7,7 +7,12 @@ import time
 
 import torch
 
-import photon_ref as pr
+import sys as _sys
+from pathlib import Path as _Path
+
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # so it runs without installing the package
+
+from photon import model as pr
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--size", default="tiny")

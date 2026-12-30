@@ -1,5 +1,5 @@
 """Trained small model writing stories on the chip(s): 32 streams per chip, greedy decoding.
-usage: demo_tt.py --model photon|vanilla --ckpt last.pt --data <dir with tokenizer.json, valid.npy> [--chips 1] [--n-out 192]
+usage: chip/demo_tt.py --model hierarchical|normal --ckpt last.pt --data <dir with tokenizer.json, valid.npy> [--chips 1] [--n-out 192]
 Prints tok/s, agreement with the same weights run in PyTorch on the host, and a few stories."""
 
 import argparse
@@ -11,9 +11,15 @@ import torch
 import ttnn
 from tokenizers import Tokenizer
 
-import photon_ref as pr
-from tt_photon import CFG
-from tt_photon_b import TtPhotonB, TtVanillaB, read, use_mesh
+import sys as _sys
+from pathlib import Path as _Path
+
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # so it runs without installing the package
+
+from photon import model as pr
+from photon import names
+from photon.tt_single import CFG
+from photon.tt_streams import TtPhotonB, TtVanillaB, read, use_mesh
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", required=True)
@@ -24,11 +30,12 @@ ap.add_argument("--batch", type=int, default=32)
 ap.add_argument("--n-in", type=int, default=64)
 ap.add_argument("--n-out", type=int, default=192)
 ap.add_argument("--lead", type=int, default=12, help="story tokens given as the prompt")
-ap.add_argument("--mode", default="open", choices=["open", "closed"])
+ap.add_argument("--mode", default="closed", choices=["closed", "fast", "open"], help="closed-loop (default) or fast; open is the old name for fast")
 ap.add_argument("--wdtype", default="bfp8")
 ap.add_argument("--fidelity", default="hifi2")
 ap.add_argument("--out", default="demo.json")
 a = ap.parse_args()
+a.mode, a.model = names.mode(a.mode), names.model(a.model)
 CFG["wdtype"] = {"bf16": ttnn.bfloat16, "bfp8": ttnn.bfloat8_b}[a.wdtype]
 CFG["fidelity"] = {"hifi4": ttnn.MathFidelity.HiFi4, "hifi2": ttnn.MathFidelity.HiFi2}[a.fidelity]
 pr.VOCAB = 4096

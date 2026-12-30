@@ -9,7 +9,7 @@ on the chip a 32-row tile costs the same as one row, and no cache is needed.
 import torch
 import ttnn
 
-from photon_ref import C1, C2, OPTS, R, VOCAB
+from photon.model import C1, C2, OPTS, R, VOCAB
 
 PAD = 32  # rows a local chunk is padded to (one tile)
 CFG = {"wdtype": ttnn.bfloat16, "fidelity": ttnn.MathFidelity.HiFi4}

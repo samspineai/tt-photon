@@ -35,10 +35,10 @@ Two ways to decode with the same weights:
 | Mode | How it writes | Status |
 |---|---|---|
 | **Closed-loop** (`--mode closed`) | 4 tokens at a time. Each unit is encoded as soon as it is written, and the upper decoder reads those true states. | Recommended |
-| **Fast** (`--mode open`) | 16 tokens per cycle. The four units of a cycle are written without seeing each other's tokens. This is the paper's parallel decode. | Poor text at this scale |
+| **Fast** (`--mode fast`) | 16 tokens per cycle. The four units of a cycle are written without seeing each other's tokens. This is the paper's parallel decode. | Poor text at this scale |
 
 The closed-loop mode is our own wiring and is not from the paper. The published weights are trained on both losses
-at once (`--model photon_dual`), with a learned flag that tells the model which mode it is in.
+at once (`--model hierarchical`), with a learned flag that tells the model which mode it is in.
 
 ## Text quality
 
@@ -136,50 +136,88 @@ only.)
 
 ## Run it
 
-Reference model, checks and training need only PyTorch, NumPy and `tokenizers`:
+### 1. Check the setup (any machine, no GPU, no Tenstorrent hardware)
 
 ```bash
-python check_ref.py      # parameter counts equal the paper's (plus two small vectors of ours); cached and full passes agree
-python check_train.py    # training pass reproduces generation in both modes; no future leaks
+git clone https://github.com/samspineai/tt-photon && cd tt-photon
+pip install -e ".[dev]"
+make check
 ```
 
-Data: download `TinyStoriesV2-GPT4-train.txt` and `TinyStoriesV2-GPT4-valid.txt` from the
+Expected, in under a minute:
+
+```
+38 passed, 3 deselected
+```
+
+This covers the reference model (cached generation equals the training pass in both modes, nothing sees the
+future), a two-step training run of each model, that the chip code imports, and that every number in this README
+equals the one in `results/`. `make test-all` also builds the paper's 600M and 1.2B shapes and compares their
+parameter counts with the paper (about 8 GB of RAM).
+
+### 2. Train and score (one GPU)
+
+Download `TinyStoriesV2-GPT4-train.txt` and `TinyStoriesV2-GPT4-valid.txt` from the
 [TinyStories dataset](https://huggingface.co/datasets/roneneldan/TinyStories) into `raw/`, then:
 
 ```bash
-python prep_data.py raw data
-python train.py --model photon_dual --data data --out runs/photon_dual
-python train.py --model vanilla --data data --out runs/vanilla
-python eval_quality.py --mode closed --data data --photon runs/photon_dual/last.pt --vanilla runs/vanilla/last.pt
-python bench_gpu.py --size tiny --batches 32,128,512
+python scripts/prep_data.py raw data
+python scripts/train.py --model hierarchical --data data --out runs/hierarchical
+python scripts/train.py --model normal --data data --out runs/normal
+python scripts/eval_quality.py --mode closed --data data --hierarchical runs/hierarchical/last.pt --normal runs/normal/last.pt
+python scripts/bench_gpu.py --size tiny --batches 32,128,512
 ```
 
-On the chips, with `TT_METAL_HOME` set to a built tt-metal tree:
+Training prints the validation perplexity every 500 steps; the last line of a full run should be close to 4.2
+(hierarchical, closed-loop) and 3.1 (normal). Or skip training and take `photon_dual.pt` and `vanilla.pt` from the
+[release](https://github.com/samspineai/tt-photon/releases).
+
+### 3. On the chips
+
+Needs Blackhole chips and a built [tt-metal](https://github.com/tenstorrent/tt-metal) tree (tested on commit
+`88318876`) in `TT_METAL_HOME`. Run one script at a time: each opens the chips for itself.
 
 ```bash
-# stories from the trained model, with agreement against the host
-./run_on_chips.sh demo_tt.py --model photon --mode closed --chips 4 --ckpt runs/photon_dual/last.pt --data data
-./run_on_chips.sh demo_tt.py --model vanilla --chips 4 --ckpt runs/vanilla/last.pt --data data
-# side-by-side page: type a prompt, both models continue it; open http://127.0.0.1:8377
-./run_on_chips.sh serve_tt.py --photon photon_dual.pt --vanilla vanilla.pt   # weights from the release
-# check against PyTorch, then time it, with random weights
-./run_on_chips.sh bench_tt.py --what check --model photon --mode closed --size tiny --vocab 4096 --wdtype bfp8 --fidelity hifi2
+# side-by-side page: type a prompt, both models continue it; then open http://127.0.0.1:8377
+./run_on_chips.sh serve_tt.py --hierarchical photon_dual.pt --normal vanilla.pt
+```
+
+```bash
+# stories from the trained models, with agreement against the same weights on the host
+./run_on_chips.sh demo_tt.py --model hierarchical --chips 4 --ckpt photon_dual.pt --data data
+./run_on_chips.sh demo_tt.py --model normal --chips 4 --ckpt vanilla.pt --data data
+```
+
+Expected from the first `demo_tt.py` line on a four-chip box (speeds vary a few percent):
+
+```
+{"model": "photon_closed", "chips": 4, "streams": 128, "n_out": 192, ..., "tok_s": 101531.7, "chips_agree": true, "same_as_host_first_16": 0.9238, ...}
+```
+
+```bash
+# check the chip against PyTorch, then time it, with random weights (no checkpoint needed)
+./run_on_chips.sh bench_tt.py --what check --model hierarchical --size tiny --vocab 4096 --wdtype bfp8 --fidelity hifi2
 ./run_on_chips.sh bench_tt.py --what bench --model both --chips 4 --size tiny --vocab 4096 --n-out 384 --wdtype bfp8 --fidelity hifi2
 ```
 
-## Files
+The check should print PCC values of 0.999 or higher, as in `results/check_tiny_closed.json`. `demo_tt.py` needs
+`data/` from step 2 for its prompts; `serve_tt.py` and `bench_tt.py` do not. Add `--mode fast` to any of them for
+the fast mode.
 
-| File | What it is |
-|---|---|
-| `photon_ref.py` | PyTorch reference: both models, cached generation, training pass, both decode modes |
-| `train.py`, `prep_data.py`, `eval_quality.py` | Training, tokenizer and data, quality scoring |
-| `check_ref.py`, `check_train.py` | Self-checks for the reference |
-| `tt_photon_b.py` | TTNN version for many streams and several chips, with the rotary step on chip |
-| `tt_photon.py` | Earlier single-stream TTNN version (shared helpers live here) |
-| `bench_tt.py`, `demo_tt.py`, `op_floor.py` | Chip checks and timing, story demo, per-op timing |
-| `serve_tt.py`, `web/index.html` | Side-by-side prompt demo (local web page) |
-| `bench_gpu.py` | GPU timing |
-| `results/` | Raw JSON for every number above |
+## Layout
+
+| Path | What it is | Needs |
+|---|---|---|
+| `photon/model.py` | PyTorch reference: both models, cached generation, training pass, both decode modes | CPU |
+| `photon/tt_streams.py` | TTNN version: 32 streams per chip, several chips, rotary step on chip | chips |
+| `photon/tt_single.py` | Earlier single-stream TTNN version; shared settings live here | chips |
+| `photon/names.py` | README names (hierarchical, normal, closed, fast) to code names (photon, vanilla, closed, open) | |
+| `scripts/` | `prep_data.py`, `train.py`, `eval_quality.py`, `bench_gpu.py` | CPU or one GPU |
+| `chip/` | `bench_tt.py` (check and timing), `demo_tt.py` (stories), `serve_tt.py` (side-by-side page), `op_floor.py` | chips |
+| `tests/` | The no-hardware suite behind `make check` | CPU |
+| `results/` | Raw JSON for every number above; model names in these files use the code names | |
+| `samples/`, `media/`, `web/` | Uncurated stories, the demo clip, the demo page | |
+| `AGENTS.md` | Short guide for coding agents: what to run first, what needs hardware, the rules for chip runs | |
 
 ## Notes for TTNN users
 
@@ -198,7 +236,8 @@ On the chips, with `TT_METAL_HOME` set to a built tt-metal tree:
 - One training run per model; no repeat seeds.
 - Greedy decoding only on the chips.
 - The GPU baseline is eager PyTorch.
-- Improvements are welcome.
+- The chip code was measured on tt-metal commit `88318876`. It is not retested against newer commits automatically.
+- Improvements are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 

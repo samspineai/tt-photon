@@ -1,5 +1,5 @@
 """Train the small PHOTON-shaped model or the same-size normal model on encoded TinyStories.
-usage: train.py --model photon|vanilla --data <dir> --out <dir> [--steps 8000 --bs 128 --T 512 --lr 1e-3]"""
+usage: scripts/train.py --model hierarchical|normal --data <dir> --out <dir> [--steps 8000 --bs 128 --T 512 --lr 1e-3]"""
 
 import argparse
 import json
@@ -10,10 +10,16 @@ from pathlib import Path
 import numpy as np
 import torch
 
-import photon_ref as pr
+import sys as _sys
+from pathlib import Path as _Path
+
+_sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))  # so it runs without installing the package
+
+from photon import model as pr
+from photon import names
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--model", required=True)
+ap.add_argument("--model", required=True, help="hierarchical (both decode modes), normal, or hierarchical_fast / hierarchical_closed (one mode only)")
 ap.add_argument("--data", required=True)
 ap.add_argument("--out", required=True)
 ap.add_argument("--steps", type=int, default=8000)
@@ -25,6 +31,7 @@ ap.add_argument("--eval-every", type=int, default=500)
 ap.add_argument("--device", default="cuda")
 ap.add_argument("--seed", type=int, default=0)
 a = ap.parse_args()
+a.model = names.train_model(a.model)
 pr.VOCAB = 4096
 torch.manual_seed(a.seed)
 np.random.seed(a.seed)

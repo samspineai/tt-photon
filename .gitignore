@@ -5,3 +5,6 @@ runs/
 data/
 raw/
 *.pt
+.pytest_cache/
+*.egg-info/
+build/

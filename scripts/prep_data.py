@@ -1,5 +1,5 @@
 """Train a 4096-token BPE on TinyStories and encode train/valid to uint16 arrays.
-usage: prep_data.py <dir with TinyStoriesV2-GPT4-{train,valid}.txt> <out dir>"""
+usage: scripts/prep_data.py <dir with TinyStoriesV2-GPT4-{train,valid}.txt> <out dir>"""
 
 import sys
 from pathlib import Path
