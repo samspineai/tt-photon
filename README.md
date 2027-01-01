@@ -17,8 +17,9 @@ tokens/s and seconds shown are the real ones measured on the chip. A sharper cop
 
 ## What this shows
 
-1. A 61M-parameter hierarchical model writes readable stories on the chips about **3 to 3.5 times faster** than a
-   59M-parameter normal transformer, for a moderate loss in text quality (perplexity 4.07 against 3.02).
+1. A 61M-parameter hierarchical model writes readable stories on the chips about **3 to 3.7 times faster** than a
+   59M-parameter normal transformer (3.0 for the trained models, 3.6 to 3.7 in the timing runs), for a moderate loss
+   in text quality (perplexity 4.07 against 3.02, scored in PyTorch, not on the chips).
 2. The paper's fully parallel decode (16 tokens per cycle) is faster still, but at this scale it **breaks the text**
    (perplexity about 10). We keep it in the repo as a measured negative result.
 3. A GPU gets the same kind of speedup from the hierarchy. With enough parallel streams one GPU is ahead of four
@@ -46,6 +47,8 @@ at once (`--model hierarchical`), with a learned flag that tells the model which
 
 Scored on the same 2,048 held-out windows of TinyStories, positions 16 to 511. "Judge" is how surprised the normal
 model is by each model's greedy continuations of 256 story openings (lower means more natural; real text scores 1.08).
+These scores come from the PyTorch models on a GPU. Quality was not scored at the chips' precision; how closely the
+chips follow PyTorch is under [Speed on the chips](#speed-on-the-chips).
 
 | Model | Parameters | Perplexity | Judge | Repeated 4-grams |
 |---|---:|---:|---:|---:|
@@ -107,15 +110,22 @@ Timing runs with random weights (128 tokens in; 384 out for tiny, 512 out for th
 
 The 600M rows are speed only. Nobody has trained that size here, so there is no quality number for it.
 
-All four chips produce identical tokens for identical inputs. Against the same weights in PyTorch (fp32) on the host,
-intermediate states and logits match at PCC 0.9994 or better, and the first 16 generated tokens agree 92% of the time
-(closed-loop) and 89% (normal). After that, greedy runs drift apart, because one near-tie resolved differently by the
-8-bit weights changes the rest of the story.
+All four chips produce identical tokens for identical inputs. With the trained weights, against the same weights in
+PyTorch (fp32) on the host, the first 16 generated tokens agree 92% of the time (closed-loop) and 89% (normal). After
+that, greedy runs drift apart, because one near-tie resolved differently by the 8-bit weights changes the rest of
+the story: over all 192 tokens the agreement is 46% (closed-loop) and 51.5% (normal).
+
+The PCC check is a separate run with random weights, on the first cycle, without the trace: intermediate states and
+logits match PyTorch at PCC 0.9993 or better (lowest 0.99938, `results/check_tiny_closed.json`). The traced path
+behind the speed numbers is checked only by the token agreement above, and there is no PCC file for the tiny normal
+model (the 600M one is in `results/check_600m_fast.json`).
 
 ## Speed on a GPU
 
 One NVIDIA RTX PRO 5000 (72 GB), eager PyTorch 2.14, bfloat16, the same token counts. This is plain reference code,
-not a tuned serving stack, so read these numbers as a floor for the GPU.
+not a tuned serving stack, so read these numbers as a floor for the GPU. The two sides are not timed the same way:
+the GPU time includes reading the 128-token prompt and is the best of two timed runs, while the chip time starts
+after the prompt and is one run.
 
 | Shape | Model | 32 streams | 128 streams | 512 streams | 2,048 streams |
 |---|---|---:|---:|---:|---:|
@@ -130,7 +140,8 @@ How to read chip against GPU:
 
 - At 32 streams, one chip runs the closed-loop tiny model faster than this GPU code does (25,400 against 19,500).
 - The GPU keeps scaling with more streams. The chip code tops out at 32 streams per chip, because the cached
-  attention ops used here take at most 32 users, and running several groups of 32 on one chip gave no gain.
+  attention ops used here take at most 32 users, and running several groups of 32 on one chip gave no gain (seen in
+  our runs, not recorded in `results/`).
 - At the 600M shape, one GPU at 128 streams matches four chips at 128 streams (about 38,000), and passes them at 512.
 
 (The GPU 600M runs used a 32,768-entry vocabulary and the chip runs 32,000. The difference is in the output layer
@@ -227,9 +238,14 @@ the fast mode.
   slice is whole tiles.
 - Rotary positions cost no extra matmul: the QKV weight is widened with pre-swapped copies of the Q and K rows, so
   the rotation is two multiplies and an add.
-- `bfp8` with HiFi2 keeps PCC at 0.9994 or better. `bfp4` with LoFi did not (0.976).
-- Per-op launch cost measured inside a trace is about 5 microseconds (`results/op_floor.json`), so op count is not
-  what limits these small models.
+- `bfp8` with HiFi2 keeps PCC at 0.9993 or better (random weights, see above). `bfp4` with LoFi did not (0.976, not
+  recorded in `results/`; both the weight format and the math setting changed, so it does not say which one did it).
+- The cheapest op measured inside a trace, an add, takes about 5 microseconds (`results/op_floor.json`), so the
+  per-op launch cost is at most that. The ops in one cycle were not counted, so this alone does not show what limits
+  these small models.
+- All speeds are wall-clock times on the host. Position and rotary inputs are written from the host at every step
+  (3 writes per token for the normal model, 15 per 16 tokens for the hierarchical one), and the time of the chip
+  work alone was not separated.
 
 ## Limits
 

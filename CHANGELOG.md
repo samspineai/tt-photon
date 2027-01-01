@@ -3,6 +3,9 @@
 ## Unreleased
 
 - CI workflow that runs `make check` on every push and pull request.
+- README wording brought in line with `results/`: the speedup range, how the GPU and chip timings differ, what the
+  PCC check covers, where quality was scored, and which statements have no file behind them. No measured number
+  changed.
 
 ## 0.2.0
 
